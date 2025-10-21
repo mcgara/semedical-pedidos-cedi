@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta Enfermería</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bs-primary: #009289;
+            --bs-primary-rgb: 0, 146, 137;
+        }
+
+        .btn-outline-primary {
+            color: var(--bs-primary);
+            border-color: var(--bs-primary);
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--bs-primary);
+            color: white;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            padding: 2rem;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <img class="mb-4" src="./semedical_logo.png" alt="semedical logo" height="100px" />
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <a href="./interfaz_farmacia_principal.html" class="btn btn-outline-primary">Ir a Farmacia</a>
+                <a href="./interfaz_cedi.html" class="btn btn-outline-primary">Ir a CEDI</a>
+            </div>
+        </div>
+        
+        <h2 class="mb-4 text-primary">Registro de Consulta de Enfermería</h2>
+
+        <!-- Información del paciente -->
+        <div class="card form-section">
+            <div class="card-body">
+                <h5>Datos del Paciente</h5>
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <label>ID Paciente</label>
+                        <input type="text" id="idPaciente" class="form-control" placeholder="Ingrese ID">
+                    </div>
+                    <div class="col-md-8">
+                        <label>Nombre</label>
+                        <input type="text" id="nombrePaciente" class="form-control" disabled>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <label>Dirección</label>
+                        <input type="text" id="direccionPaciente" class="form-control" disabled>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Teléfono</label>
+                        <input type="text" id="telefonoPaciente" class="form-control" disabled>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Correo</label>
+                        <input type="email" id="correoPaciente" class="form-control" disabled>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Consulta enfermería -->
+        <div class="card form-section">
+            <div class="card-body">
+                <h5>Signos Vitales y Datos de Consulta</h5>
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <label>Fecha de Consulta</label>
+                        <input type="date" id="fechaConsulta" class="form-control">
+                    </div>
+                    <div class="col-md-3">
+                        <label>Ciudad</label>
+                        <input type="text" id="ciudad" class="form-control">
+                    </div>
+                    <div class="col-md-2">
+                        <label>Peso (kg)</label>
+                        <input type="number" id="peso" class="form-control" min="0">
+                    </div>
+                    <div class="col-md-2">
+                        <label>Fecha de Nacimiento</label>
+                        <input type="date" id="fechaNacimiento" class="form-control">
+                    </div>
+                    <div class="col-md-2">
+                        <label>¿Alérgico?</label>
+                        <select id="alergico" class="form-select">
+                            <option value="no">No</option>
+                            <option value="si">Sí</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row mb-3" id="divAlergia" style="display:none;">
+                    <div class="col-md-12">
+                        <label>Describe la alergia</label>
+                        <input type="text" id="detalleAlergia" class="form-control"
+                            placeholder="Ingrese descripción de alergia">
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <label>Presión Arterial</label>
+                        <input type="text" id="presion" class="form-control" placeholder="120/80 mmHg">
+                    </div>
+                    <div class="col-md-4">
+                        <label>Azúcar en Sangre (mg/dL)</label>
+                        <input type="number" id="azucar" class="form-control">
+                    </div>
+                    <div class="col-md-4">
+                        <label>Temperatura (°C)</label>
+                        <input type="number" step="0.1" id="temperatura" class="form-control">
+                    </div>
+                </div>
+
+                <button class="btn btn-success" onclick="guardarConsulta()">Guardar Consulta</button>
+            </div>
+        </div>
+
+        <div id="mensaje" class="alert alert-success mt-3 d-none"></div>
+    </div>
+
+    <script>
+        // Simulamos base de datos de pacientes
+        const pacientes = [
+            { id: "1001", nombre: "Juan Pérez", direccion: "Calle 123", telefono: "3001234567", correo: "juan@mail.com" },
+            { id: "1002", nombre: "María López", direccion: "Av 45", telefono: "3009876543", correo: "maria@mail.com" },
+            { id: "1003", nombre: "Carlos Gómez", direccion: "Cra 7", telefono: "3001112233", correo: "carlos@mail.com" }
+        ];
+
+        document.getElementById("idPaciente").addEventListener("blur", function () {
+            const id = this.value;
+            const paciente = pacientes.find(p => p.id === id);
+            if (paciente) {
+                document.getElementById("nombrePaciente").value = paciente.nombre;
+                document.getElementById("direccionPaciente").value = paciente.direccion;
+                document.getElementById("telefonoPaciente").value = paciente.telefono;
+                document.getElementById("correoPaciente").value = paciente.correo;
+            } else {
+                document.getElementById("nombrePaciente").value = "";
+                document.getElementById("direccionPaciente").value = "";
+                document.getElementById("telefonoPaciente").value = "";
+                document.getElementById("correoPaciente").value = "";
+            }
+        });
+
+        document.getElementById("alergico").addEventListener("change", function () {
+            const div = document.getElementById("divAlergia");
+            div.style.display = (this.value === "si") ? "block" : "none";
+        });
+
+        // Simulamos envío a SQL (aquí lo guardamos en un array)
+        const registros = [];
+
+        function guardarConsulta() {
+            const registro = {
+                idPaciente: document.getElementById("idPaciente").value,
+                nombre: document.getElementById("nombrePaciente").value,
+                direccion: document.getElementById("direccionPaciente").value,
+                telefono: document.getElementById("telefonoPaciente").value,
+                correo: document.getElementById("correoPaciente").value,
+                fechaConsulta: document.getElementById("fechaConsulta").value,
+                ciudad: document.getElementById("ciudad").value,
+                peso: document.getElementById("peso").value,
+                fechaNacimiento: document.getElementById("fechaNacimiento").value,
+                alergico: document.getElementById("alergico").value,
+                detalleAlergia: document.getElementById("detalleAlergia").value,
+                presion: document.getElementById("presion").value,
+                azucar: document.getElementById("azucar").value,
+                temperatura: document.getElementById("temperatura").value
+            };
+
+            registros.push(registro);
+
+            const mensaje = document.getElementById("mensaje");
+            mensaje.textContent = "Consulta guardada correctamente!";
+            mensaje.classList.remove("d-none");
+
+            // Limpiar formulario
+            document.querySelector("form")?.reset();
+            document.getElementById("divAlergia").style.display = "none";
+
+            console.log("Registros guardados:", registros);
+        }
+    </script>
+
+</body>
+
+</html>
