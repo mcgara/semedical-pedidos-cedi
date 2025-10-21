@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmacia Principal - Registrar Pedido</title>
+    <link rel="icon" href="./favicon.png" type="image/png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bs-primary: #009289;
+            --bs-primary-rgb: 0, 146, 137;
+        }
+
+        .btn-outline-primary {
+            color: var(--bs-primary);
+            border-color: var(--bs-primary);
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--bs-primary);
+            color: white;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            padding: 2rem;
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+    <div class="container py-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <img src="./semedical_logo.png" alt="semedical logo" height="100px">
+            <a href="./interfaz_cedi.html" class="btn btn-outline-primary">Ir a CEDI</a>
+        </div>
+
+        <h3 class="mb-4 text-primary">Registro de Pedido - Farmacia Principal</h3>
+
+        <!-- Buscar producto -->
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5>Buscar producto</h5>
+                <div class="input-group mb-3">
+                    <input type="text" id="buscarProducto" class="form-control" placeholder="Buscar producto...">
+                    <button class="btn btn-outline-primary" onclick="buscar()">Buscar</button>
+                </div>
+                <table class="table table-striped align-middle" id="tablaProductos">
+                    <thead>
+                        <tr>
+                            <th>Seleccionar</th>
+                            <th>Producto</th>
+                            <th>Stock</th>
+                            <th>Última actualización</th>
+                            <th>Cant. a solicitar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Se llenará con JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Datos del pedido -->
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5>Datos del Pedido</h5>
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Identificación del paciente</label>
+                        <input type="text" id="idPaciente" class="form-control">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Estado del pedido</label>
+                        <select id="estadoPedido" class="form-select">
+                            <option>Pendiente</option>
+                            <option>Solicitud 1ra</option>
+                            <option>Agendado</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn btn-success" onclick="confirmarPedido()">Confirmar Pedido</button>
+            </div>
+        </div>
+
+        <!-- Mensaje -->
+        <div id="mensaje" class="alert alert-success d-none mt-3"></div>
+    </div>
+
+    <script>
+        const productos = [
+            { id: 1, nombre: "Acetaminofén 500mg", stock: 25, fecha: "2025-10-21 08:00" },
+            { id: 2, nombre: "Ibuprofeno 400mg", stock: 10, fecha: "2025-10-21 09:30" },
+            { id: 3, nombre: "Omeprazol 20mg", stock: 5, fecha: "2025-10-21 07:45" }
+        ];
+
+        function buscar() {
+            const tbody = document.querySelector("#tablaProductos tbody");
+            tbody.innerHTML = "";
+            productos.forEach(p => {
+                const row = `
+          <tr>
+            <td><input type="checkbox" value="${p.id}"></td>
+            <td>${p.nombre}</td>
+            <td>${p.stock}</td>
+            <td>${p.fecha}</td>
+            <td><input type="number" class="form-control form-control-sm" min="1" max="${p.stock}"></td>
+          </tr>`;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function confirmarPedido() {
+            const mensaje = document.getElementById("mensaje");
+            mensaje.textContent = "Pedido registrado correctamente y enviado al CEDI.";
+            mensaje.classList.remove("d-none");
+            window.scrollTo(0, document.body.scrollHeight);
+        }
+    </script>
+</body>
+
+</html>
